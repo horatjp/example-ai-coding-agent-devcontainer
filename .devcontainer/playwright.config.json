@@ -1,0 +1,20 @@
+{
+  "browser": {
+    "isolated": true,
+    "launchOptions": {
+      "executablePath": "/usr/bin/chromium",
+      "headless": true,
+      "args": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage"
+      ]
+    },
+    "contextOptions": {
+      "viewport": {
+        "width": 1280,
+        "height": 1024
+      }
+    }
+  }
+}

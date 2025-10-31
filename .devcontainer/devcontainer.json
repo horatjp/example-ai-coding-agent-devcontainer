@@ -1,0 +1,32 @@
+{
+  "name": "AI Coding Agent Development Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "USERNAME": "devuser",
+      "LOCALE": "ja_JP.UTF-8",
+      "TIME_ZONE": "Asia/Tokyo",
+      "NODE_VERSION": "24"
+    }
+  },
+  "remoteUser": "devuser",
+  "mounts": [
+    "source=ai-coding-agent-devcontainer-commandhistory,target=/commandhistory,type=volume",
+    "source=ai-coding-agent-devcontainer-claude,target=/home/devuser/.claude,type=volume",
+    "source=ai-coding-agent-devcontainer-codex,target=/home/devuser/.codex,type=volume",
+    "source=ai-coding-agent-devcontainer-gemini,target=/home/devuser/.gemini,type=volume",
+    "source=ai-coding-agent-devcontainer-copilot,target=/home/devuser/.config/.copilot,type=volume"
+  ],
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "EditorConfig.EditorConfig",
+        "Anthropic.claude-code",
+        "openai.chatgpt",
+        "google.geminicodeassist",
+        "GitHub.copilot"
+      ]
+    }
+  }
+}
